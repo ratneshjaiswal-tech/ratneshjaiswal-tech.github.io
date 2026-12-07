@@ -85,6 +85,7 @@ main{padding:clamp(28px,4.2cqw,60px) clamp(20px,5cqw,80px)}
 .card{position:relative;display:grid;grid-template-rows:auto 1fr auto;background:#fff;color:var(--ink);border-radius:var(--r);overflow:hidden;scroll-margin-top:90px}
 .card:focus-within{outline:3px solid var(--on-ground);outline-offset:3px}
 .card .viz{height:290px;border-radius:0}
+.card .viz.v-flow{height:auto;min-height:290px}
 .card>img{width:100%;height:290px;object-fit:cover;object-position:top}
 .card .body{padding:24px 28px;display:grid;gap:8px;align-content:start}
 .card .org{color:var(--soft)}
@@ -142,6 +143,15 @@ main{padding:clamp(28px,4.2cqw,60px) clamp(20px,5cqw,80px)}
 .lane li::before{content:"";position:absolute;z-index:1;top:0;left:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:var(--vb);border:6px solid var(--vm)}
 .lane li:last-child::before{background:var(--vm)}
 .lane li:not(:last-child)::after{content:"";position:absolute;top:11px;left:50%;width:100%;height:6px;background:var(--vm)}
+.flow{display:grid;gap:12px;width:100%;max-width:700px;margin:auto}
+.flow ol{display:grid;gap:12px;counter-reset:f}
+.flow li{position:relative;display:flex;gap:10px;align-items:center;background:var(--vs);color:var(--vsf);border-radius:12px;padding:10px 14px;font-size:14px}
+.flow li::before{counter-increment:f;content:counter(f);flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--vm) 30%,var(--vs));font-size:12px;font-weight:800}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:26px;top:100%;width:3px;height:12px;background:var(--vm)}
+.flow li.ai{background:var(--vm);color:var(--vmf);box-shadow:0 0 0 4px color-mix(in srgb,var(--vm) 35%,transparent)}
+.flow li.ai::before{content:"AI";background:var(--vmf);color:var(--vm)}
+.flow .from{justify-self:start;border:2px dashed color-mix(in srgb,var(--vf) 45%,transparent);border-radius:12px;padding:8px 12px;font-size:13px}
+.flow .end{max-width:none;text-align:center;padding:12px 16px}
 .nest{border-radius:18px;padding:12px 14px;background:color-mix(in srgb,var(--vf) 13%,transparent);width:100%}
 .nest .nest{margin-top:9px}
 .nest.last{background:var(--vm);color:var(--vmf)}
@@ -156,6 +166,10 @@ main{padding:clamp(28px,4.2cqw,60px) clamp(20px,5cqw,80px)}
 .viz>*{font-size:17px}
 .share{grid-template-columns:repeat(20,minmax(0,1fr));max-width:820px;gap:10px}
 .lane li{font-size:16px}
+.flow ol{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.flow li{flex-direction:column;justify-content:center;text-align:center;padding:14px 10px}
+.flow li:not(:last-child)::after{left:100%;top:calc(50% - 1.5px);width:12px;height:3px}
+.flow .from{justify-self:center}
 }
 
 /* How I work */
@@ -308,7 +322,7 @@ main{order:3}
  },
  "text": {
   "headline": "Product and delivery work in EdTech, from early research to release",
-  "lead": "I've designed pricing for a launch, gone on field visits to find user pain points, and used SQL to show where work is stuck. Each case study covers what I did and what came of it.",
+  "lead": "I've designed pricing for a launch, gone on field visits to find user pain points, used SQL to show where work is stuck, and led an AI-assisted automation of question uploads. Each case study covers what I did and what came of it.",
   "approach": "Questions you might ask me",
   "experience": "Where I've worked",
   "toolkit": "What I work with",
@@ -318,6 +332,21 @@ main{order:3}
   "about": "Product-focused professional with experience across product management and project delivery in EdTech. At ExamFactor, I designed the pricing model and launch strategy for a new product category, turned business requirements into wireframes and researched user pain points. At Uolo, I use SQL and dashboards to show where work is stuck, handle the school classroom app and its digital content, and run multi-subject content projects from planning to release."
  },
  "projects": [
+  {
+   "id": "question-automation", "title": "Automating question uploads to Examin8 with AI", "company": "Uolo", "role": "Associate Project Manager", "dates": "Sept 2024 to present",
+   "tags": ["AI", "Product", "Delivery"],
+   "summary": "I found the bottleneck in manual question uploads, led an AI-assisted automation approach, and took the tech team from requirements to integration.",
+   "metric": "Near-instant", "metricLabel": "question updates, in place of manual uploads",
+   "visual": "flow", "visualStart": "Before: questions uploaded by hand", "visualItems": ["Find the bottleneck", "AI: AI-assisted automation approach", "Requirements for the tech team", "Integration with our internal portal"], "visualEnd": "Near-instant question updates on Examin8", "visualNote": "An illustration of the steps. It doesn't show the real system, its data or any school's questions.",
+   "images": [],
+   "sections": [
+    {"title": "The challenge", "text": "Partner schools use Examin8, a third-party assessment platform. Questions reached it through manual uploads, and that step had become a bottleneck."},
+    {"title": "What I did", "text": "I identified manual uploading as the bottleneck and led an AI-assisted approach to automate it.\n\nI then drove the tech team from requirements through to integration with our internal portal."},
+    {"title": "Product lens", "text": "AI was the means, not the goal. The goal was to remove a slow manual step. I started with where the time was going, then shaped an approach the tech team could build into the tools people already used."},
+    {"title": "Outcome", "text": "Question updates on Examin8 became near-instant, instead of waiting on manual uploads."},
+    {"title": "What I'd look at next", "text": "I'd track how often automated uploads need correcting, and how much time the team gets back each week. That would show whether the automation stays reliable as volume grows."}
+   ]
+  },
   {
    "id": "pricing", "title": "Pricing and launching a new product category", "company": "ABP Group (ExamFactor)", "role": "Associate, Product Management", "dates": "Mar to Aug 2024",
    "tags": ["Product", "Strategy"],
@@ -432,16 +461,18 @@ main{order:3}
   {"title": "How do you handle trade-offs?", "text": "I assess the impact on scope, schedule and budget, then show stakeholders the trade-offs before they approve a change.", "project": "change-requests"},
   {"title": "How do you use data?", "text": "I wrote SQL queries for dashboards and trackers that show leads status, owners and blockers in one place.", "project": "one-view"},
   {"title": "How do you handle an open-ended brief?", "text": "For a new counseling service, I led a business plan covering market research, competitor benchmarking and STP analysis.", "project": "cuet-plan"},
+  {"title": "How do you use AI in your work?", "text": "I led an AI-assisted approach to automate question uploads to Examin8, then took the tech team from requirements to integration with our internal portal.", "project": "question-automation"},
   {"title": "How do you work across teams?", "text": "I coordinate content, design, QA and external partner teams from planning to release.", "project": "release"}
  ],
  "experience": [
-  {"company": "Uolo", "role": "Associate Project Manager", "start": "2024-09", "end": "", "summary": "I run content projects, publishing and reporting, and handle the classroom app for schools on Android and iOS.", "bullets": ["Handle the Uolo classroom app for schools (Android and iOS), supporting the flow of digital learning content such as videos and quizzes.", "Manage digital content publishing to the company CMS and learning app, checking that each release is complete and accessible to users.", "Built Google Sheets dashboards and project trackers for 5+ concurrent workstreams, using SQL queries to pull the data. Gave leads one view of status, owners and blockers, improving on-time delivery.", "Run multi-subject content projects from planning to release with content, design, QA and external partner teams. Reduced delivery delays by 15%.", "Assess the impact of change requests on scope, schedule and budget, and present trade-offs before approval. Closed Q4 2024 with zero budget overruns.", "Reworked team workflows with the delivery team through process re-engineering, improving sprint efficiency by 20%.", "Set up weekly written reports and presentation-led reviews for internal and partner stakeholders. Cut escalations by 30%.", "Negotiate vendor and supplier contracts, keeping costs within budget without trading off delivery quality."]},
+  {"company": "Uolo", "role": "Associate Project Manager", "start": "2024-09", "end": "", "summary": "I run content projects, publishing and reporting, handle the classroom app for schools on Android and iOS, and led an AI-assisted automation of question uploads.", "bullets": ["Handle the Uolo classroom app for schools (Android and iOS), supporting the flow of digital learning content such as videos and quizzes.", "Manage digital content publishing to the company CMS and learning app, checking that each release is complete and accessible to users.", "Automated question uploads to Examin8, a third-party assessment platform used by partner schools. Identified the manual-upload bottleneck, led an AI-assisted automation approach and drove the tech team from requirements to integration with our internal portal, enabling near-instant question updates.", "Built Google Sheets dashboards and project trackers for 5+ concurrent workstreams, using SQL queries to pull the data. Gave leads one view of status, owners and blockers, improving on-time delivery.", "Run multi-subject content projects from planning to release with content, design, QA and external partner teams. Reduced delivery delays by 15%.", "Assess the impact of change requests on scope, schedule and budget, and present trade-offs before approval. Closed Q4 2024 with zero budget overruns.", "Reworked team workflows with the delivery team through process re-engineering, improving sprint efficiency by 20%.", "Set up weekly written reports and presentation-led reviews for internal and partner stakeholders. Cut escalations by 30%.", "Negotiate vendor and supplier contracts, keeping costs within budget without trading off delivery quality."]},
   {"company": "ABP Group (ExamFactor)", "role": "Associate, Product Management", "start": "2024-03", "end": "2024-08", "summary": "My work covered pricing and launch strategy, field visits, wireframes and a business plan for a new service.", "bullets": ["Designed the pricing model and launch strategy for a new product category, reaching 30%+ early adoption within the first month.", "Conducted field visits to identify user pain points and implemented customer-driven improvements that raised engagement metrics.", "Worked closely with the Product Team to translate business requirements into wireframes that fit ExamFactor's vision.", "Contributed to product features, product development and content.", "Led the business plan for a new counseling service, covering market research, competitor benchmarking and STP analysis for the CUET preparation market (1M+ student TAM).", "Worked with business, technical and operations teams on tight delivery timelines."]},
   {"company": "E-Cell, CT University", "role": "Marketing Head", "start": "2023-04", "end": "2023-12", "summary": "I ran E-Cell's marketing. Student engagement grew by 40%, and campaigns raised awareness among 5,000+ students and faculty.", "bullets": ["Developed and ran E-Cell's marketing strategies, growing student engagement by 40% across campus events and digital channels.", "Planned and ran campaigns that raised awareness of E-Cell among 5,000+ students and faculty.", "Secured 3+ corporate partnerships and sponsorships for flagship events."]},
   {"company": "Corizo", "role": "Digital Marketing Intern", "start": "2023-08", "end": "2023-09", "summary": "I supported social media content, SEO and website content.", "bullets": ["Helped create and carry out social media content strategies.", "Applied SEO best practices and optimized website content."]},
   {"company": "CT University", "role": "Student Ambassador", "start": "2022-12", "end": "2023-12", "summary": "I organized workshops, seminars and feedback campaigns.", "bullets": ["Organized workshops, seminars and feedback campaigns to promote IQAC quality initiatives."]}
  ],
  "skills": [
+  {"title": "AI-assisted workflow automation", "text": "For question uploads to an assessment platform", "project": "question-automation"},
   {"title": "SQL and Google Sheets", "text": "Queries, dashboards and project trackers", "project": "one-view"},
   {"title": "Pricing and launch strategy", "text": "For a new product category", "project": "pricing"},
   {"title": "Field visits and wireframes", "text": "To find user pain points and shape a product concept", "project": "field-research"},
@@ -473,7 +504,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* What can be edited. Field: [key, label, type, options or inner fields, help].
    The editor form and the checks on loaded content both come from this list. */
-const visuals=[['share','Dots out of 100'],['path','Steps in a line'],['board','Tracker'],['nest','Boxes inside boxes'],['checks','Checklist'],['converge','Several inputs, one result'],['compare','Before and after bars']];
+const visuals=[['share','Dots out of 100'],['path','Steps in a line'],['board','Tracker'],['nest','Boxes inside boxes'],['checks','Checklist'],['converge','Several inputs, one result'],['compare','Before and after bars'],['flow','AI workflow steps']];
 const linked='The project this links to.';
 const schema=[
 ['profile','Profile','group',[['name','Name'],['photo','Photo','image',,'Your initials appear if there is no photo.'],['intro','Introduction','area'],['location','Location'],['since','Career start','month',,'Years of experience update automatically from this month.'],['sinceLabel','Text after years of experience']]],
@@ -544,10 +575,11 @@ board:p=>{const n=Math.max(1,p.visualItems.length),cols=`style="grid-template-co
 nest:p=>p.visualItems.reduceRight((inner,s)=>`<div class="nest ${inner?'':'last'}">${esc(s)}${inner}</div>`,''),
 checks:p=>`<div class="sheet"><span>${esc(p.visualStart)}</span>${p.visualItems.map(s=>`<div class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10l4 4 8-9"/></svg><span>${esc(s)}</span><i></i></div>`).join('')}<span class="end">${esc(p.visualEnd)}</span></div>`,
 converge:p=>{const n=Math.max(1,p.visualItems.length);return `<div class="join"><ul>${p.visualItems.map(s=>`<li><span class="chip">${esc(s)}</span></li>`).join('')}</ul><div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${p.visualItems.map((_,i)=>{const y=(i+.5)/n*100;return `<path d="M0 ${y}C55 ${y} 45 50 100 50"/>`}).join('')}</svg></div><span class="end">${esc(p.visualEnd)}</span></div>`},
+flow:p=>`<div class="flow">${p.visualStart?`<span class="from">${esc(p.visualStart)}</span>`:''}<ol>${p.visualItems.map(s=>{const ai=/^AI:/i.test(s.trim());return `<li class="${ai?'ai':''}"><span>${esc(ai?s.trim().slice(3).trim():s)}</span></li>`}).join('')}</ol>${p.visualEnd?`<span class="end">${esc(p.visualEnd)}</span>`:''}</div>`,
 compare:p=>{const rows=p.visualItems.map(l=>l.split('|').map(s=>s.trim())).map(r=>[r[0],Math.max(0,parseFloat(r[1])||0),Math.max(0,parseFloat(r[2])||0)]),max=Math.max(1,...rows.flatMap(r=>[r[1],r[2]]));
   return `<ul class="cmp">${rows.map(r=>`<li>${esc(r[0])}${[['Before',r[1],''],['After',r[2],'af']].map(b=>`<div class="${b[2]}"><span>${b[0]}</span><u style="width:${b[1]/max*100}%"></u><b>${b[1]}</b></div>`).join('')}</li>`).join('')}</ul>`}
 };
-const viz=(p,card)=>`<div class="viz t${data.projects.indexOf(p)%3}" ${card?'aria-hidden="true"':''}>${draw[p.visual](p)}</div>`;
+const viz=(p,card)=>`<div class="viz v-${p.visual} t${data.projects.indexOf(p)%3}" ${card?'aria-hidden="true"':''}>${draw[p.visual](p)}</div>`;
 const arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg>';
 const paras=s=>s.split(/\n\s*\n/).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
 const find=id=>data.projects.find(p=>p.id===id);
