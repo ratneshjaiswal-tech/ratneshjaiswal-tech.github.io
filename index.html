@@ -172,6 +172,36 @@ main{padding:clamp(28px,4.2cqw,60px) clamp(20px,5cqw,80px)}
 .flow .from{justify-self:center}
 }
 
+/* AI workflows */
+.wfs{display:grid;gap:26px}
+.wf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;color:var(--ink);border-radius:var(--r);overflow:hidden}
+.wf>.viz{border-radius:0;min-height:290px}
+.wfb{padding:28px;display:grid;gap:10px;align-content:start}
+.wfb .org{color:var(--soft)}
+.wfb h3{font-size:26px;line-height:1.12;font-weight:800;letter-spacing:-.03em}
+.wfb dl{display:grid;gap:4px}
+.wfb dt{font-weight:750;font-size:14px;margin-top:6px}
+.wfb dd{color:var(--soft)}
+.wfx,.wff{grid-column:1/-1;border-top:1.5px solid var(--line)}
+.wfx summary{list-style:none;cursor:pointer;min-height:56px;padding:12px 28px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:700}
+.wfx summary::-webkit-details-marker{display:none}
+.wfx summary:hover .go{background:var(--accent);color:var(--on-accent)}
+.wfx[open] summary .go svg{transform:rotate(90deg)}
+.io{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;padding:4px 28px 24px;align-items:start}
+.box{border-radius:16px;padding:18px 20px;font-size:15px}
+.box.inp{background:color-mix(in srgb,var(--panel) 8%,white)}
+.box.out{border:1.5px solid var(--line)}
+.lbl{font-size:13px;font-weight:750;color:var(--soft);margin-bottom:8px}
+.box ul{list-style:disc;padding-left:20px;display:grid;gap:4px}
+.box h4{font-size:15px;font-weight:750;margin:12px 0 4px}
+.box .lbl+h4{margin-top:0}
+.box p+p,.box ul+p{margin-top:10px}
+.wfn{padding:0 28px 22px;font-size:13px;color:var(--soft)}
+.wff{padding:18px 28px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.wff b{display:block;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.wff>span:first-child{font-size:15px;line-height:1.4;max-width:46ch}
+.wfl{font-size:15px;font-weight:600}
+
 /* How I work */
 .bar{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
 .bar .go{width:44px;height:44px;background:#fff;color:#111}
@@ -251,7 +281,8 @@ main{order:3}
 .sec,#work{scroll-margin-top:76px}
 }
 @container page (max-width:640px){
-.shelf,.wide,.jobs>li,.tools,.call,.lead,.parts section{grid-template-columns:minmax(0,1fr)}
+.shelf,.wide,.jobs>li,.tools,.call,.lead,.parts section,.wf,.io{grid-template-columns:minmax(0,1fr)}
+.wfb{padding:24px 22px}.wfx summary,.wff{padding-inline:22px}.io{padding:4px 22px 22px}.wfn{padding:0 22px 20px}.wfb h3{font-size:23px}
 .wide{grid-template-rows:auto 1fr auto}
 .wide>.viz,.wide>img{grid-row:auto;height:290px;min-height:0}
 .card.wide .share{max-width:235px}
@@ -328,6 +359,9 @@ main{order:3}
   "toolkit": "What I work with",
   "contact": "Let's connect",
   "contactText": "I'm open to Associate Product Manager and product roles. If my work fits what your team needs, let's talk. LinkedIn or email both reach me.",
+  "workflows": "AI workflows for product work",
+  "workflowsText": "Most product documents start as a rough note, a chat thread or a list of changes. I built three reusable AI skills that turn those inputs into the formats teams actually work from. Each one follows fixed rules, so the output is consistent, and none of them invent numbers.",
+  "workflowsNote": "The only measured results come from the Examin8 case study. The other examples are illustrative and use no company data.",
   "note": "Project visuals are illustrations and contain no company data. Bars marked as indexed start at 100 and apply the percentage change.",
   "about": "Product-focused professional with experience across product management and project delivery in EdTech. At ExamFactor, I designed the pricing model and launch strategy for a new product category, turned business requirements into wireframes and researched user pain points. At Uolo, I use SQL and dashboards to show where work is stuck, handle the school classroom app and its digital content, and run multi-subject content projects from planning to release."
  },
@@ -347,6 +381,9 @@ main{order:3}
     {"title": "Outcome", "text": "An upload that took about 30 to 60 minutes now takes about 10 to 15. Daily upload capacity rose from about 700 questions to about 2,000."},
     {"title": "What I'd look at next", "text": "I'd track why uploads fail and turn the most common causes into checks in the Excel template, so problems are caught before a run starts."}
    ]
+  },
+  {
+   "id":"cms-stories","title":"User stories for the CMS-to-app content flow","company":"Uolo","role":"Associate Project Manager","dates":"Sept 2024 to present","tags":["AI","Product"],"summary":"I used an AI skill I built to turn a plain description of how content moves from Uolo\u0027s CMS to its apps into twelve user stories with acceptance criteria, edge cases and priorities.","metric":"12 user stories","metricLabel":"with acceptance criteria, edge cases and priorities, across four roles","visual":"flow","visualStart":"A plain note about the CMS flow","visualItems":["Roles: uploader, reviewer, PM, teacher","AI: User Story Writer drafts the stories","Acceptance criteria and edge cases","Must, Should or Could priority","Open questions for the team"],"visualEnd":"12 stories ready for grooming","visualNote":"An illustration of how the stories were made. The stories describe what the flow should do. They are not a record of a shipped release and contain no company data.","images":[],"sections":[{"title":"The context","text":"Uolo has two apps that show the same learning content: Uolo Teach, the mobile app for teachers, and Uolo Classroom, an Android app for laptops and Android TVs used in class.\n\nAll of it is built in Uolo\u0027s in-house CMS. Each book is set up with its grade, subject, board and version, split into content units and content blocks, tagged with learning outcomes, filled with content and interactive PDFs, and linked to the QR codes printed in the book. After publishing, the apps fetch the changes, so content shows up about 24 hours later."},{"title":"What I did","text":"I described this flow in plain words and ran it through my User Story Writer, one of the AI workflows in this portfolio.\n\nThe result is twelve stories across four roles: the content uploader, the reviewer, the project manager and the teacher who uses the apps in class. They follow the flow from book setup to checking both apps after release."},{"title":"Stories: setting up a book","text":"Set up a book (Must). As a content uploader, I want to set up a book in the CMS with its name, grade, subject, board and version, so that everything built for it has one fixed place to sit.\n\nDone when: given a new book, when I save it with all its details, then it appears in the book list and can be searched by name. If a book with the same name and version exists, the CMS warns me about the duplicate.\n\nEdge cases: a new academic year\u0027s edition is a new version, not an overwrite of the old one.\n\nSplit a book into units and blocks (Must). As a content uploader, I want to split a book into content units and the content blocks inside each one, so that every video, quiz and PDF lands in the right place in both apps.\n\nDone when: units and blocks show under their book in the same order in the review view, and the CMS warns me what will be removed before I delete a block that has content.\n\nEdge cases: reordering units after content is attached, and a unit shared by two books.\n\nTag learning outcomes (Should). As a content uploader, I want to tag each content unit with its learning outcomes, so that it\u0027s clear what each unit teaches.\n\nDone when: outcomes I pick from the shared list are saved with the unit and shown in the review view.\n\nEdge cases: a learning outcome edited after units already use it."},{"title":"Stories: adding content","text":"Add videos, quizzes and reference material (Must). As a content uploader, I want to attach videos, quizzes and reference material to a content block, so that teachers can teach and check understanding in the same lesson.\n\nDone when: the CMS stops me from saving a quiz question without a correct answer and shows which one is incomplete, and if an upload fails, the block and title I chose are still filled in when I retry.\n\nEdge cases: the same video added twice to one block, and questions with images or formulas.\n\nUpload an interactive PDF (Must). As a content uploader, I want to upload an interactive PDF for a book or unit, so that teachers can open it in Uolo Teach and show it on Uolo Classroom.\n\nDone when: the PDF is saved as a draft linked to its book.\n\nEdge cases: a very large file, and interactive parts that work on a phone but not on a TV screen.\n\nDraft content units with AI (Should). As a content uploader, I want AI to draft a content unit from source material, so that I start from a draft instead of a blank page.\n\nDone when: an AI-drafted unit is marked as a draft and can\u0027t be published until a person reviews it, and the CMS records who approved it.\n\nEdge cases: a draft that doesn\u0027t match the book\u0027s structure."},{"title":"Stories: linking and reviewing","text":"Map QR codes to content (Must). As a content uploader, I want to map each QR code printed in a book to its content, so that scanning a page opens the right video or activity.\n\nDone when: the CMS shows the QR code, the page and the content together, and warns me before replacing a QR code that is already mapped.\n\nEdge cases: a QR code pointing to content that is later removed, and two QR codes pointing to the same content by mistake.\n\nReview the whole book in one view (Must). As a reviewer, I want to see a book\u0027s units, blocks, content and QR links in one view, so that gaps and wrong links are caught before schools see them.\n\nDone when: every unit and block appears with its content and QR mapping, and blocks with no content or QR codes with no link are flagged.\n\nEdge cases: content edited after review goes back for another check."},{"title":"Stories: publishing and after release","text":"Publish a version and know when it arrives (Must). As a project manager, I want to publish a book as a new version and see when it will reach the apps, so that I can tell schools when to expect it and don\u0027t log the 24-hour wait as a bug.\n\nDone when: each version shows its publish time, who published it and when the apps should have fetched it, and content still missing after 24 hours is flagged for the tech team.\n\nEdge cases: publishing just before the apps fetch changes, versus just after.\n\nCheck both apps after the sync (Should). As a project manager, I want a short checklist once a version has synced, so that a published book is one teachers can actually open and use.\n\nDone when: I can confirm the book opens in Uolo Teach on a phone and in Uolo Classroom on a laptop and an Android TV, and any failure is logged with the app, the device and the problem.\n\nEdge cases: content that works on a phone but not on a TV screen, and a school on an old app version.\n\nFix or roll back after release (Should). As a project manager, I want to fix an item or go back to the last good version, so that wrong content doesn\u0027t stay in classrooms.\n\nDone when: a fix follows the same sync and shows when it will arrive, and after a rollback, teachers see the earlier version once the apps next fetch changes.\n\nEdge cases: an urgent mistake that can\u0027t wait 24 hours.\n\nBulk upload quizzes from a template (Could). As a content uploader, I want to upload many quiz questions from one Excel template, so that large question sets don\u0027t have to be entered one by one.\n\nDone when: each row becomes a question, and I get a report of what uploaded and what failed.\n\nEdge cases: renamed or missing columns. This reuses what worked in the Examin8 project."},{"title":"Product lens","text":"The hardest part of this flow isn\u0027t building the content. It\u0027s the gap of about 24 hours between publishing and teachers seeing it. Several stories exist to make that gap visible, so a normal wait isn\u0027t reported as a bug and a real problem isn\u0027t missed."},{"title":"Open questions for the team","text":"Good stories end with questions, not guesses. These are the ones I\u0027d take to grooming:\n\nCan a published book be rolled back to an earlier version? Is there a faster path than the daily sync for an urgent fix? Where can a book\u0027s QR codes be scanned: in Uolo Teach only, or in Uolo Classroom too? Who chooses the learning outcome tags for each unit? For AI-drafted units, what goes in, what comes out and who checks it?"}]
   },
   {
    "id": "pricing", "title": "Pricing and launching a new product category", "company": "ABP Group (ExamFactor)", "role": "Associate, Product Management", "dates": "Mar to Aug 2024",
@@ -457,12 +494,39 @@ main{order:3}
    ]
   }
  ],
+ "workflows": [
+  {"title": "User Story Writer", "label": "Skill 1", "from": "A one-line feature idea", "steps": ["Who uses it and why", "AI: Writes stories and criteria", "Edge cases and priority", "Open questions for the team"], "end": "Stories ready for grooming",
+   "problem": "Feature ideas reach the team as one line. Developers and QA then ask the same questions in every sprint: who is this for, what counts as done, and what happens when it fails?",
+   "does": "Turns a feature idea into stories in \"As a, I want, so that\" form, with Given, When, Then acceptance criteria, edge cases, a Must, Should or Could priority and a list of open questions.",
+   "exTitle": "See it on the Uolo CMS content flow",
+   "exInput": "\"In our in-house CMS we set up each book, split it into content units and content blocks, tag learning outcomes, add content and interactive PDFs, and map QR codes. We publish a version, and it shows in Uolo Teach and Uolo Classroom about 24 hours later. Write the stories.\"",
+   "exOutput": "# What came out\n- 12 user stories across four roles: content uploader, reviewer, project manager and teacher\n- Given, When, Then criteria and edge cases for every story\n- A Must, Should or Could priority for each\n- Open questions to take to grooming\n\nAll twelve stories are in the case study linked below.",
+   "exNote": "", "result": "Stories with criteria a QA tester can check, from one line of input", "project": "cms-stories"},
+  {"title": "BRD Generator", "label": "Skill 2", "from": "Meeting notes and project facts", "steps": ["Problem and goals", "Scope and stakeholders", "AI: Requirements and risks", "Metrics from real numbers only"], "end": "A BRD the team can sign off",
+   "problem": "Requirements for process changes often live in chat threads and calls. When the tech team starts building, the goal, the scope and the success measure aren't written down in one place.",
+   "does": "Writes a business requirements document with the problem, goals, scope, stakeholders, requirements, metrics, risks and open questions. If a number isn't in the input, it leaves a gap and asks for it.",
+   "exTitle": "See it on the Examin8 question upload project",
+   "exInput": "\"Examin8 is a third-party platform our partner schools use to generate question papers. Uploading our questions to it is manual. Each upload takes 30 to 60 minutes. Five question types: MCQ, true or false, fill in the blanks, short answer, long answer. We upload about 700 a day. Want an Excel template plus a script the tech team builds.\"",
+   "exOutput": "# Problem\nEvery question is entered into Examin8 by hand, selecting criteria and fields one at a time.\n# Goals\n- Cut time per upload.\n- Raise daily upload capacity.\n- Target values: not given in the notes, so left for the team to set.\n# Scope\n- In: an Excel template matching Examin8's fields, a script that detects the question type and maps fields, the upload, and a report of uploads and failures.\n- Out: changes to Examin8 itself, which a third party owns.\n# Stakeholders\n- Content team, tech team, partner schools and the project manager.\n# Metrics\n- Minutes per upload, with the baseline from the notes.\n- Questions uploaded a day, with the baseline from the notes.\n- Failed rows per run: no baseline in the notes, so the BRD asks for one.\n# Risks\n- Examin8 changes its fields and the mapping breaks.\n- Bad data in the template uploads wrong questions.\n# Open questions\n- Who fixes failed rows, and how fast?",
+   "exNote": "Written after the fact from the project notes, to show the format. The tech team built the automation, and I wrote the requirements.",
+   "result": "A BRD where every number comes from the notes, and missing ones are flagged", "project": "question-automation"},
+  {"title": "Release Notes Generator", "label": "Skill 3", "from": "Raw changelog and ticket list", "steps": ["Group by New, Improved, Fixed", "AI: Rewrites in plain words", "Known issues", "Action needed, if any"], "end": "Notes schools can read",
+   "problem": "Changelogs are written for developers. Teachers and school coordinators need to know what changed for them, and whether they have to do anything.",
+   "does": "Sorts changes into New, Improved, Fixed and Known issues, rewrites each one in plain words, and ends with an Action needed line so nobody misses a required step.",
+   "exTitle": "See it on a sample app release",
+   "exInput": "- feat: chapter quiz set added via CMS\n- chore: video player retry on network drop\n- fix: QR scan opening wrong chapter after remap\n- known: content sync up to 24h after CMS publish\n- min app version bump required for quiz v2",
+   "exOutput": "# New\n- Chapter quizzes are now in the app, next to the chapter's videos.\n# Improved\n- Videos now try again on their own if the internet drops for a moment.\n# Fixed\n- Scanning a QR code in the book now opens the right chapter.\n# Known issues\n- New content can take up to about 24 hours to appear in Uolo Teach and Uolo Classroom after it's published. It isn't missing.\n# Action needed\n- Update the app to the latest version to use the new quizzes.",
+   "exNote": "The changelog was written for this demo. It isn't a real Uolo release.",
+   "result": "One set of notes for schools, from the same changelog the developers write", "project": ""}
+ ],
+
  "questions": [
   {"title": "How do you find the real problem?", "text": "I've gone on field visits to identify user pain points. In delivery work, I use SQL and dashboards to show where work is stuck.", "project": "field-research"},
   {"title": "How do you handle trade-offs?", "text": "I assess the impact on scope, schedule and budget, then show stakeholders the trade-offs before they approve a change.", "project": "change-requests"},
   {"title": "How do you use data?", "text": "I wrote SQL queries for dashboards and trackers that show leads status, owners and blockers in one place.", "project": "one-view"},
   {"title": "How do you handle an open-ended brief?", "text": "For a new counseling service, I led a business plan covering market research, competitor benchmarking and STP analysis.", "project": "cuet-plan"},
-  {"title": "How do you use AI in your work?", "text": "I designed an Excel template mapped to Examin8's fields and worked with the tech team on an AI-assisted upload workflow. Daily capacity rose from about 700 questions to about 2,000.", "project": "question-automation"},
+  {"title": "How do you use AI in your work?", "text": "I designed an Excel template mapped to Examin8's fields and worked with the tech team on an AI-assisted upload workflow.", "project": "question-automation"},
+  {"title": "How do you write requirements?", "text": "I write user stories with acceptance criteria, edge cases and a priority, and I end with open questions for the team.", "project": "cms-stories"},
   {"title": "How do you work across teams?", "text": "I coordinate content, design, QA and external partner teams from planning to release.", "project": "release"}
  ],
  "experience": [
@@ -474,6 +538,7 @@ main{order:3}
  ],
  "skills": [
   {"title": "AI-assisted workflow automation", "text": "For question uploads to an assessment platform", "project": "question-automation"},
+  {"title": "User stories and acceptance criteria", "text": "Drafted with an AI skill I built", "project": "cms-stories"},
   {"title": "SQL and Google Sheets", "text": "Queries, dashboards and project trackers", "project": "one-view"},
   {"title": "Pricing and launch strategy", "text": "For a new product category", "project": "pricing"},
   {"title": "Field visits and wireframes", "text": "To find user pain points and shape a product concept", "project": "field-research"},
@@ -514,7 +579,8 @@ const schema=[
  ['images','Screenshots and images','list',[['src','Image','image',,'Anything you publish can be seen by everyone who can open the portfolio, so hide private details first.'],['title','Image description',,,'Describes the image for people who can\'t see it.'],['caption','Caption']],'The first image replaces the illustration on the project card. All images appear in the case study.'],
  ['visual','Illustration','select',visuals],['visualItems','Illustration content','lines',,'Dots: one number from 0 to 100. Steps: one path per line, such as A > B > C. Bars: Label | before | after. Others: one label per line.'],['visualStart','Illustration title',,,'Used by Tracker and Checklist.'],['visualEnd','Illustration end label',,,'Used by Tracker, Checklist and Several inputs.'],['visualNote','Illustration note','area'],
  ['sections','Case study sections','list',[['title','Heading'],['text','Text','area',,'Leave a blank line between paragraphs.']]]]],
-['text','Headings and page text','group',[['headline','Main headline','area'],['lead','Text under the headline','area'],['approach','Questions heading'],['experience','Experience heading'],['toolkit','Toolkit heading'],['contact','Contact heading'],['contactText','Contact text','area'],['about','Resume summary','area'],['note','Note at the bottom','area']]],
+['text','Headings and page text','group',[['headline','Main headline','area'],['lead','Text under the headline','area'],['approach','Questions heading'],['experience','Experience heading'],['toolkit','Toolkit heading'],['contact','Contact heading'],['contactText','Contact text','area'],['workflows','AI workflows heading'],['workflowsText','AI workflows intro','area'],['workflowsNote','AI workflows note','area'],['about','Resume summary','area'],['note','Note at the bottom','area']]],
+['workflows','AI workflows','list',[['title','Skill name'],['label','Small label above the name'],['problem','The problem','area'],['does','What it does','area'],['from','Diagram start'],['steps','Diagram steps','lines',,'One per line. Start a step with AI: to highlight it.'],['end','Diagram end'],['exTitle','Example button text'],['exInput','Example input','area',,'Lines starting with # are headings. Lines starting with - are bullet points.'],['exOutput','Example output','area',,'Lines starting with # are headings. Lines starting with - are bullet points.'],['exNote','Example note','area'],['result','Result','area'],['project','Linked case study','project',,linked]]],
 ['questions','Questions and answers','list',[['title','Question'],['text','Answer','area'],['project','Linked case study','project',,linked]]],
 ['experience','Experience','list',[['role','Role'],['company','Company'],['start','Start','month'],['end','End','month',,'Leave empty for your current job.'],['summary','Summary','area'],['bullets','Resume points','lines',,'One per line. These appear on the Resume page.']]],
 ['skills','Skills linked to projects','list',[['title','Skill'],['text','How you used it'],['project','Linked case study','project',,linked]]],
@@ -538,7 +604,7 @@ const coerce=([k,,t,x],v)=>{
   return s;
 };
 const shape=(fields,v)=>Object.fromEntries(fields.map(f=>[f[0],coerce(f,v&&typeof v==='object'?v[f[0]]:undefined)]));
-const pages=['work','approach','experience','toolkit','contact'];
+const pages=['work','ai','approach','experience','toolkit','contact'];
 const taken=[...pages,'resume','edit','main','app','editor','content','css','skip','settings','sidebar','customize','upgrade','downloads'];
 const normalize=v=>{
   const d=shape(schema,v),seen=new Set(taken);
@@ -596,7 +662,7 @@ const panel=()=>{
   return `<aside class="panel" aria-label="Profile"><div class="who">${p.photo?`<img class="face" src="${p.photo}" alt="${esc(p.name)}">`:`<span class="face" aria-hidden="true">${esc(initials)}</span>`}
   <p class="name"><a href="#work">${esc(p.name)}</a></p><p class="intro">${esc(p.intro)}</p>
   <div class="stats">${p.since?`<span><strong>${y[0]}</strong> ${y[1]} ${esc(p.sinceLabel)}</span>`:''}<span><strong>${n}</strong> case ${n===1?'study':'studies'}</span>${p.location?`<span>${esc(p.location)}</span>`:''}</div></div>
-  <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="#approach">Q&amp;A</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="#ai">AI</a><a href="#approach">Q&amp;A</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a></nav>
   <div class="acts"><a class="btn solid" href="#resume">Resume</a>${out(data.links.linkedin,'LinkedIn')}${canEdit?`<button class="btn" type="button" data-do="edit" id="edit-open">${hasDraft()?'Continue editing':'Edit'}</button>`:''}</div></aside>`;
 };
 const shelf=()=>{
@@ -614,6 +680,7 @@ const home=()=>{
   return `<section id="work"><div class="top"><h1 tabindex="-1">${esc(t.headline)}</h1><p class="lede">${esc(t.lead)}</p></div>
   <div class="pills" role="group" aria-label="Filter projects">${tags.map((g,i)=>`<button type="button" id="filter-${i}" data-filter="${esc(g)}" aria-pressed="${g===filter}">${esc(g)}</button>`).join('')}</div>
   <p class="vh" role="status" id="count"></p><ul class="shelf" id="shelf">${shelf()}</ul></section>
+  ${workflows()}
   ${data.questions.length?`<section class="sec" id="approach"><div class="top bar"><h2>${esc(t.approach)}</h2><div class="row"><button class="go back" type="button" data-do="prev" id="rail-prev" aria-label="Previous questions">${arrow}</button><button class="go" type="button" data-do="next" id="rail-next" aria-label="More questions">${arrow}</button></div></div>
   <ul class="rail" id="rail" tabindex="0" aria-label="Questions and answers">${data.questions.map(q=>`<li><h3>${esc(q.title)}</h3><p>${esc(q.text)}</p>${caseLink(q.project)}</li>`).join('')}</ul></section>`:'<div id="approach"></div>'}
   <section class="sec" id="experience"><div class="top"><h2>${esc(t.experience)}</h2></div><ul class="jobs">${data.experience.map(j=>{
@@ -622,6 +689,12 @@ const home=()=>{
   <section class="sec" id="toolkit"><div class="top"><h2>${esc(t.toolkit)}</h2></div><div class="tools"><div class="plain"><h3>See it in a project</h3><dl>${data.skills.map(s=>`<div><dt>${esc(s.title)}</dt><dd>${esc(s.text)}${find(s.project)?'<br>'+caseLink(s.project):''}</dd></div>`).join('')}</dl></div>
   <div class="plain"><h3>More skills and tools</h3><dl>${data.tools.map(s=>`<div><dt>${esc(s.title)}</dt><dd>${esc(s.text)}</dd></div>`).join('')}</dl></div></div></section>
   ${contact()}`;
+};
+const rich=s=>{let h='',ul=false;for(const raw of String(s||'').split('\n')){const l=raw.trim();if(l.startsWith('- ')){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(l.slice(2))}</li>`;continue}if(ul){h+='</ul>';ul=false}if(!l)continue;h+=l.startsWith('# ')?`<h4>${esc(l.slice(2))}</h4>`:`<p>${esc(l)}</p>`}return h+(ul?'</ul>':'')};
+const workflows=()=>{
+  const t=data.text,w=data.workflows;
+  if(!w.length)return '<div id="ai"></div>';
+  return `<section class="sec" id="ai"><div class="top"><h2>${esc(t.workflows)}</h2>${t.workflowsText?`<p class="lede">${esc(t.workflowsText)}</p>`:''}</div><div class="wfs">${w.map((x,i)=>`<article class="wf"><div class="viz v-flow t${i%3}" aria-hidden="true">${draw.flow({visualStart:x.from,visualItems:x.steps,visualEnd:x.end})}</div><div class="wfb"><p class="org">${esc(x.label)}</p><h3>${esc(x.title)}</h3><dl>${x.problem?`<dt>The problem</dt><dd>${esc(x.problem)}</dd>`:''}${x.does?`<dt>What it does</dt><dd>${esc(x.does)}</dd>`:''}</dl></div>${x.exInput||x.exOutput?`<details class="wfx"><summary>${esc(x.exTitle||'See an example')}<span class="go" aria-hidden="true">${arrow}</span></summary><div class="io"><div class="box inp"><p class="lbl">Input</p>${rich(x.exInput)}</div><div class="box out"><p class="lbl">Output</p>${rich(x.exOutput)}</div></div>${x.exNote?`<p class="quiet wfn">${esc(x.exNote)}</p>`:''}</details>`:''}<div class="wff"><span><b>Result</b>${esc(x.result)}</span>${find(x.project)?`<span class="wfl">Used in: ${caseLink(x.project)}</span>`:''}</div></article>`).join('')}</div>${t.workflowsNote?`<p class="small quiet">${esc(t.workflowsNote)}</p>`:''}</section>`;
 };
 const contact=()=>{
   const l=data.links,t=data.text;
